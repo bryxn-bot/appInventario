@@ -53,10 +53,10 @@ const Dashboard = () => {
     totalStock > 0 ? `conic-gradient(${segmentos.join(", ")})` : "#e5e7eb";
 
   const tarjetas = [
-    { titulo: "Total Productos", valor: productos.length, icono: "bi-box-seam", color: "#4f7cff", fondo: "#e8eeff" },
-    { titulo: "Categorías", valor: categorias.length, icono: "bi-folder", color: "#2ecc9a", fondo: "#e3f8f1" },
-    { titulo: "Proveedores", valor: proveedores.length, icono: "bi-people", color: "#a55eea", fondo: "#f1e8fc" },
-    { titulo: "Bajo Stock (Alertas)", valor: bajoStock.length, icono: "bi-exclamation-triangle", color: "#dc3545", fondo: "#fdecee", rojo: true },
+    { titulo: "PRODUCTOS TOTALES", valor: productos.length, color: "#4f7cff" },
+    { titulo: "CATEGORÍAS", valor: categorias.length, color: "#2ecc9a" },
+    { titulo: "PROVEEDORES", valor: proveedores.length, color: "#ff9f43" },
+    { titulo: "BAJO STOCK", valor: bajoStock.length, color: "#dc3545", nota: "alertas" },
   ];
 
   const formatoCantidad = (m) => {
@@ -65,49 +65,105 @@ const Dashboard = () => {
     return `=${m.cantidad}`;
   };
 
-  const claseTipo = (tipo) => {
-    if (tipo === "Entrada") return "text-success";
-    if (tipo === "Salida") return "text-danger";
-    return "text-warning";
+  const clasePill = (tipo) => {
+    if (tipo === "Entrada") return "pill pill--entrada";
+    if (tipo === "Salida") return "pill pill--salida";
+    return "pill pill--otro";
   };
 
   return (
-    <div>
-      <h4 className="dash-titulo">Dashboard</h4>
+    <div className="dash">
+      <h4 className="dash-titulo">Control de inventario</h4>
+      <p className="dash-subtitulo">SENATI — resumen general del almacén</p>
 
+      {/* Tarjetas resumen */}
       <div className="kpi-grid">
         {tarjetas.map((t) => (
-          <div className="kpi-card" key={t.titulo}>
-            <div>
-              <div className="kpi-label">{t.titulo}</div>
-              <div className="kpi-value" style={{ color: t.rojo ? t.color : "#1f2937" }}>
-                {t.valor}
-              </div>
-            </div>
-            <div className="kpi-icon" style={{ background: t.fondo, color: t.color }}>
-              <i className={`bi ${t.icono}`}></i>
+          <div className="kpi-card" key={t.titulo} style={{ borderTopColor: t.color }}>
+            <div className="kpi-label">{t.titulo}</div>
+            <div className="kpi-fila">
+              <span className="kpi-value">{t.valor}</span>
+              {t.nota && (
+                <span className="kpi-nota" style={{ color: t.color }}>
+                  {t.nota}
+                </span>
+              )}
             </div>
           </div>
         ))}
       </div>
 
+      {/* Stock por categoría + Bajo stock */}
       <div className="dash-grid">
         <div className="panel">
-          <div className="panel-title">Movimientos Recientes (Kardex)</div>
-          <table className="table mb-0">
+          <div className="panel-title">Stock por categoría</div>
+          <div className="panel-sub">Unidades disponibles por categoría</div>
+
+          <div className="donut-wrap">
+            <div className="donut" style={{ background: gradiente }}>
+              <div className="donut-centro">
+                <strong>{totalStock}</strong>
+                <span>unidades</span>
+              </div>
+            </div>
+          </div>
+
+          <ul className="leyenda">
+            {stockPorCategoria.map((c, i) => (
+              <li key={c.nombre}>
+                <span
+                  className="punto"
+                  style={{ background: COLORES[i % COLORES.length] }}
+                ></span>
+                {c.nombre}
+                <strong>{c.total}</strong>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="panel">
+          <div className="panel-title">Productos con bajo stock</div>
+          <div className="panel-sub">Stock menor o igual a {STOCK_MINIMO} unidades</div>
+
+          <div className="alertas">
+            {bajoStock.length === 0 && (
+              <div className="vacio">No hay productos con bajo stock.</div>
+            )}
+            {bajoStock.map((p) => (
+              <div
+                key={p.id}
+                className={`alerta ${p.stock <= STOCK_MINIMO / 2 ? "alerta--rojo" : "alerta--ambar"}`}
+              >
+                <div className="alerta-nombre">{p.nombre}</div>
+                <div className="alerta-detalle">
+                  {p.stock} unidades · {p.categoria?.nombre || "Sin categoría"}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Movimientos recientes */}
+      <div className="panel panel-tabla">
+        <div className="panel-title">Movimientos recientes (Kardex)</div>
+
+        <div className="tabla-caja">
+          <table className="dash-tabla">
             <thead>
               <tr>
-                <th>Fecha</th>
-                <th>Producto</th>
-                <th>Tipo</th>
-                <th>Cantidad</th>
-                <th>Usuario</th>
+                <th>FECHA</th>
+                <th>PRODUCTO</th>
+                <th>CANTIDAD</th>
+                <th>TIPO</th>
+                <th>USUARIO</th>
               </tr>
             </thead>
             <tbody>
               {movimientos.length === 0 && (
                 <tr>
-                  <td colSpan="5" className="text-muted">
+                  <td colSpan="5" className="vacio">
                     Aún no hay movimientos
                   </td>
                 </tr>
@@ -122,60 +178,17 @@ const Dashboard = () => {
                     })}
                   </td>
                   <td>{m.producto?.nombre}</td>
-                  <td className={claseTipo(m.tipo_movimiento)}>{m.tipo_movimiento}</td>
-                  <td className={claseTipo(m.tipo_movimiento)}>{formatoCantidad(m)}</td>
+                  <td>{formatoCantidad(m)}</td>
+                  <td>
+                    <span className={clasePill(m.tipo_movimiento)}>{m.tipo_movimiento}</span>
+                  </td>
                   <td>{m.usuario?.nombre}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-
-        <div className="panel">
-          <div className="panel-title">Stock por Categoría</div>
-          <div className="donut-wrap">
-            <div className="donut" style={{ background: gradiente }}></div>
-          </div>
-          <ul className="leyenda">
-            {stockPorCategoria.map((c, i) => (
-              <li key={c.nombre}>
-                <span
-                  className="punto"
-                  style={{ background: COLORES[i % COLORES.length] }}
-                ></span>
-                {c.nombre}
-                <strong>{c.total}</strong>
-              </li>
-            ))}
-          </ul>
-        </div>
       </div>
-
-      {bajoStock.length > 0 && (
-        <div className="panel mt-4">
-          <div className="panel-title">Productos con bajo stock (≤ {STOCK_MINIMO})</div>
-          <table className="table mb-0">
-            <thead>
-              <tr>
-                <th>Producto</th>
-                <th>Categoría</th>
-                <th>Stock</th>
-              </tr>
-            </thead>
-            <tbody>
-              {bajoStock.map((p) => (
-                <tr key={p.id}>
-                  <td>{p.nombre}</td>
-                  <td>{p.categoria?.nombre || "Sin categoría"}</td>
-                  <td>
-                    <span className="badge text-bg-danger">{p.stock}</span>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
     </div>
   );
 };
