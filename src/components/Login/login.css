@@ -18,7 +18,7 @@
   box-sizing: border-box;
 }
 
-/* ---------- Izquierda: azul ---------- */
+/* ---------- Izquierda: negro con amarillo ---------- */
 .lg-brand {
   position: relative;
   display: flex;
@@ -26,7 +26,9 @@
   justify-content: space-between;
   padding: 56px clamp(32px, 6vw, 88px) 40px;
   overflow: hidden;
-  background: linear-gradient(165deg, #2f45d8 0%, #1d2fa8 55%, #0f1a6b 100%);
+  background:
+    radial-gradient(circle at 20% 0%, rgba(255, 214, 10, 0.22), transparent 55%),
+    linear-gradient(165deg, #000000 0%, #080808 60%, #fffb00 100%);
   color: #fff;
 }
 
@@ -37,6 +39,11 @@
   height: 100%;
   opacity: 0.14;
   pointer-events: none;
+}
+.lg-arcs path,
+.lg-arcs circle,
+.lg-arcs ellipse {
+  stroke: #FFD60A;
 }
 
 .lg-brand-body {
@@ -54,17 +61,28 @@
   letter-spacing: -0.02em;
 }
 
+/* Barra amarilla debajo del título */
+.lg-brand-body h1::after {
+  content: '';
+  display: block;
+  width: 72px;
+  height: 6px;
+  margin-top: 20px;
+  border-radius: 3px;
+  background: #FFD60A;
+}
+
 .lg-brand-body p {
   margin: 0;
   max-width: 42ch;
   font-size: 1.05rem;
   line-height: 1.6;
-  color: #d3dcff;
+  color: #d6d6d6;
 }
 
 .lg-copy {
   position: relative;
-  color: #a9b8f5;
+  color: #8a8a8a;
 }
 
 /* ---------- Derecha: formulario ---------- */
@@ -83,8 +101,11 @@
 
 .lg-logo {
   display: block;
-  width: 110px;
-  margin: 0 0 44px;
+  width: 130px;
+  height: 130px;
+  margin: 0 0 36px;
+  border-radius: 50%;
+  object-fit: cover;
 }
 
 .lg-form h2 {
@@ -135,7 +156,7 @@
 
 .lg-field input:focus {
   outline: none;
-  border-bottom-color: #1d2fa8;
+  border-bottom-color: #F2B600;
 }
 
 .lg-check {
@@ -147,6 +168,9 @@
   color: #4b5563;
   cursor: pointer;
 }
+.lg-check input {
+  accent-color: #E0A800;
+}
 
 .lg-btn {
   display: block;
@@ -154,20 +178,20 @@
   padding: 13px;
   border: 0;
   border-radius: 8px;
-  background: #1d2fa8;
-  color: #fff;
+  background: #FFD60A;
+  color: #111111;
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
   transition: background 0.15s;
 }
 
 .lg-btn:hover:not(:disabled) {
-  background: #15228a;
+  background: #FFE14D;
 }
 
 .lg-btn:focus-visible {
-  outline: 3px solid #a5b4fc;
+  outline: 3px solid rgba(255, 214, 10, 0.5);
   outline-offset: 2px;
 }
 
@@ -201,4 +225,3 @@
     display: none;
   }
 }
-

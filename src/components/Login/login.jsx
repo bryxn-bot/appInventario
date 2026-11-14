@@ -1,34 +1,26 @@
 import { useState } from 'react';
+import api from '../../services/api';
 import './login.css';
-// Cambia esta ruta por la del logo que ya usas en tu login actual
-import logo from '../../assets/logo.png';
+import logo from '../../assets/logo-punto-electric.jpg';
 
-export default function Login() {
+export default function Login({ onLogin }) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [mostrar, setMostrar] = useState(false);
   const [error, setError] = useState('');
   const [cargando, setCargando] = useState(false);
 
-  // Si ya tienes tu propia función de login, pega aquí su contenido
-  // y borra esta. Lo nuevo de este archivo es el diseño (el return).
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
     setCargando(true);
     try {
-      const res = await fetch('http://localhost:3001/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password }),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'No se pudo iniciar sesión');
+      const { data } = await api.post('/login', { email, password });
       localStorage.setItem('token', data.token);
       localStorage.setItem('usuario', JSON.stringify(data.usuario));
-      window.location.href = '/'; // ajusta a tu ruta de inicio
+      onLogin(data.usuario);
     } catch (err) {
-      setError(err.message);
+      setError(err.response?.data?.error || 'No se pudo iniciar sesión');
     } finally {
       setCargando(false);
     }
@@ -49,19 +41,17 @@ export default function Login() {
         </svg>
 
         <div className="lg-brand-body">
-          <h1>Hola, bienvenido al Sistema de Inventario SENATI</h1>
+          <h1>Hola, bienvenido al Sistema de Punto Electric</h1>
           <p>
-            Controla tu stock, registra cada entrada y salida y mantén la
-            información de la institución segura en un solo lugar.
+            Controla tu stock, registra cada entrada y salida, 
+            registra tus ventas y mantén tu informacion segura en un solo lugar.
           </p>
         </div>
-
-        <small className="lg-copy">© {new Date().getFullYear()} SENATI. Todos los derechos reservados.</small>
       </section>
 
       <section className="lg-side">
         <form className="lg-form" onSubmit={handleSubmit}>
-          <img src={logo} alt="SENATI" className="lg-logo" />
+          <img src={logo} alt="Punto Electric" className="lg-logo" />
 
           <h2>Bienvenido de nuevo</h2>
           <p className="lg-sub">Ingresa con tu cuenta para continuar</p>

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { NavLink, Outlet } from "react-router-dom";
-import logo from "../../assets/logo-blanco.png";
+import logo from "../../assets/logo-punto-electric.jpg";
 import "./Layout.css";
 
 const Layout = ({ usuario, onLogout }) => {
@@ -12,6 +12,8 @@ const Layout = ({ usuario, onLogout }) => {
     { to: "/categorias", texto: "Categorías", icono: "bi-folder" },
     { to: "/proveedores", texto: "Proveedores", icono: "bi-people" },
     { to: "/kardex", texto: "Kardex / Movimientos", icono: "bi-arrow-left-right" },
+    { to: "/punto-venta", texto: "Punto de Venta", icono: "bi-cart" },
+    { to: "/ventas", texto: "Ventas / Reporte", icono: "bi-receipt" },
   ];
 
   if (usuario.rol === "Administrador") {
@@ -30,7 +32,9 @@ const Layout = ({ usuario, onLogout }) => {
   return (
     <div className="layout">
       <aside className="sidebar">
-        <div className="sidebar-brand">SENATI - Sistema de Inventario</div>
+        <div className="sidebar-brand">
+            <img src={logo} alt="Punto Electric" className="sidebar-logo" />
+            </div>
 
         <nav className="sidebar-nav">
           {links.map((l) => (

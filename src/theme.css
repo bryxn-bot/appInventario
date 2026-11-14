@@ -1,0 +1,142 @@
+/* ===== SOLO REEMPLAZA EL AZUL POR NEGRO + AMARILLO (colores del login) ===== */
+:root {
+  --bs-primary: #FFD60A;
+  --bs-primary-rgb: 255, 214, 10;
+  --bs-link-color: #8A6F00;
+}
+
+/* Menú lateral: de azul oscuro a negro con brillo amarillo abajo */
+.layout .sidebar {
+  background: #0b0b0b !important;
+}
+.layout .sidebar-link:hover {
+  background: rgba(255, 214, 10, 0.14) !important;
+}
+.layout .sidebar-link.active {
+  background: #FFD60A !important;
+  color: #111111 !important;
+  font-weight: 700;
+}
+
+/* Avatar (círculo azul con la letra) */
+.layout .avatar {
+  background: #FFD60A !important;
+  color: #111111 !important;
+  font-weight: 700;
+}
+
+/* Botones azules: "+ Nuevo Producto", "Hoy", etc. */
+.btn-primary {
+  --bs-btn-color: #111111;
+  --bs-btn-bg: #FFD60A;
+  --bs-btn-border-color: #FFD60A;
+  --bs-btn-hover-color: #111111;
+  --bs-btn-hover-bg: #FFE14D;
+  --bs-btn-hover-border-color: #FFE14D;
+  --bs-btn-active-color: #111111;
+  --bs-btn-active-bg: #FFE766;
+  --bs-btn-active-border-color: #FFE766;
+  --bs-btn-disabled-color: #111111;
+  --bs-btn-disabled-bg: #FFD60A;
+  --bs-btn-disabled-border-color: #FFD60A;
+}
+.btn-outline-primary {
+  --bs-btn-color: #8A6F00;
+  --bs-btn-border-color: #E0B800;
+  --bs-btn-hover-color: #111111;
+  --bs-btn-hover-bg: #FFD60A;
+  --bs-btn-hover-border-color: #FFD60A;
+  --bs-btn-active-color: #111111;
+  --bs-btn-active-bg: #FFD60A;
+  --bs-btn-active-border-color: #FFD60A;
+  --bs-btn-disabled-color: #8A6F00;
+  --bs-btn-disabled-border-color: #E0B800;
+}
+
+/* Borde azul al hacer clic en los campos de texto */
+.form-control:focus,
+.form-select:focus {
+  border-color: #FFD60A !important;
+  box-shadow: 0 0 0 0.25rem rgba(255, 214, 10, 0.3) !important;
+}
+
+/* Paginación y etiquetas azules */
+.page-link {
+  color: #8A6F00;
+}
+.page-item.active .page-link {
+  background: #FFD60A !important;
+  border-color: #FFD60A !important;
+  color: #111111 !important;
+}
+.text-bg-primary {
+  background-color: #FFD60A !important;
+  color: #111111 !important;
+}
+
+/* ===== AJUSTE: menos amarillo, mejor combinación ===== */
+
+/* Menú: opción activa discreta con barra amarilla */
+.layout .sidebar-link.active {
+  background: rgba(255, 214, 10, 0.14) !important;
+  color: #FFD60A !important;
+  font-weight: 700;
+  box-shadow: inset 4px 0 0 #FFD60A;
+}
+
+/* Botones "Editor", "Hoy": neutros (negro) en vez de amarillos */
+.btn-outline-primary {
+  --bs-btn-color: #212529;
+  --bs-btn-border-color: #adb5bd;
+  --bs-btn-hover-color: #FFD60A;
+  --bs-btn-hover-bg: #111111;
+  --bs-btn-hover-border-color: #111111;
+  --bs-btn-active-color: #FFD60A;
+  --bs-btn-active-bg: #111111;
+  --bs-btn-active-border-color: #111111;
+  --bs-btn-disabled-color: #6c757d;
+  --bs-btn-disabled-border-color: #ced4da;
+}
+
+/* Paginación: página activa en negro con número amarillo */
+.page-link {
+  color: #212529;
+}
+.page-item.active .page-link {
+  background: #111111 !important;
+  border-color: #111111 !important;
+  color: #FFD60A !important;
+}
+
+/* Logo en el menú lateral: grande y centrado */
+.layout .sidebar .sidebar-brand {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 12px;
+  text-align: center;
+  padding: 28px 16px 20px !important;
+  color: #ffffff !important;
+}
+.layout .sidebar .sidebar-brand::after {
+  display: none !important;
+}
+.layout .sidebar .sidebar-brand img,
+.layout .sidebar .sidebar-logo {
+  display: block !important;
+  width: 150px !important;
+  height: 150px !important;
+  max-width: none !important;
+  margin: 0 auto !important;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 3px rgba(255, 214, 10, 0.4);
+}
+.layout .sidebar .sidebar-brand span {
+  display: block;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.2;
+}

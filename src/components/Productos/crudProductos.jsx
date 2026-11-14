@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import api from "../../services/api";
+import ProductosExcel from "./productosExcel";
 
 const POR_PAGINA = 5;
 const STOCK_MINIMO = 10; // Bajo stock: menor o igual a este valor
@@ -8,6 +9,7 @@ const formVacio = {
   id: null,
   nombre: "",
   descripcion: "",
+  codigoBarras: "",
   precio: "",
   stock: "",
   categoriaId: "",
@@ -58,6 +60,7 @@ const CrudProductos = () => {
       id: producto.id,
       nombre: producto.nombre,
       descripcion: producto.descripcion || "",
+      codigoBarras: producto.codigoBarras || "",
       precio: producto.precio,
       stock: producto.stock,
       categoriaId: producto.categoriaId || "",
@@ -69,16 +72,26 @@ const CrudProductos = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
+      // Código vacío = sin código (null), para no chocar con la regla de código único
+      const datos = { ...form, codigoBarras: form.codigoBarras.trim() || null };
+
       if (form.id) {
-        await api.put(`/productos/${form.id}`, form);
+        // Al editar no se reenvía el stock: se modifica solo desde Kardex y ventas
+        const { stock, ...sinStock } = datos;
+        await api.put(`/productos/${form.id}`, sinStock);
       } else {
-        await api.post("/productos", form);
+        await api.post("/productos", datos);
       }
       setForm(formVacio);
       setMostrarForm(false);
       obtenerProductos();
     } catch (error) {
-      alert(error.response?.data?.error || "Error al guardar el producto");
+      const msg = error.response?.data?.error || "";
+      alert(
+        /validation|duplicate/i.test(msg)
+          ? "Ese código de barras ya está registrado en otro producto"
+          : msg || "Error al guardar el producto"
+      );
     }
   };
 
@@ -93,9 +106,9 @@ const CrudProductos = () => {
     }
   };
 
-  // Búsqueda por producto, categoría o proveedor
+  // Búsqueda por producto, código de barras, categoría o proveedor
   const filtrados = productos.filter((p) => {
-    const texto = `${p.nombre} ${p.categoria?.nombre || ""} ${
+    const texto = `${p.nombre} ${p.codigoBarras || ""} ${p.categoria?.nombre || ""} ${
       p.proveedor?.razon_social || ""
     }`.toLowerCase();
     return texto.includes(busqueda.toLowerCase());
@@ -116,7 +129,7 @@ const CrudProductos = () => {
         <input
           type="text"
           className="form-control"
-          placeholder="Buscar por producto, categoría o proveedor..."
+          placeholder="Buscar por producto, código, categoría o proveedor"
           value={busqueda}
           onChange={(e) => {
             setBusqueda(e.target.value);
@@ -128,16 +141,20 @@ const CrudProductos = () => {
         </button>
       </div>
 
+      {/* Botones: Importar / Exportar Excel */}
+      <div className="mb-3">
+        <ProductosExcel productos={productos} onTerminado={obtenerProductos} />
+      </div>
+
       <div className="card shadow-sm border-0">
         <div className="card-body">
-          <h6 className="fw-bold mb-3">Lista de Productos</h6>
-
           <div className="table-responsive">
             <table className="table align-middle mb-0">
               <thead>
                 <tr>
                   <th>ID</th>
                   <th>Producto</th>
+                  <th>Código</th>
                   <th>Categoría</th>
                   <th>Proveedor</th>
                   <th>Precio</th>
@@ -148,7 +165,7 @@ const CrudProductos = () => {
               <tbody>
                 {visibles.length === 0 && (
                   <tr>
-                    <td colSpan="7" className="text-center text-muted py-4">
+                    <td colSpan="8" className="text-center text-muted py-4">
                       No hay productos para mostrar
                     </td>
                   </tr>
@@ -159,6 +176,13 @@ const CrudProductos = () => {
                     <td>
                       <div className="fw-semibold">{p.nombre}</div>
                       <small className="text-muted">{p.descripcion}</small>
+                    </td>
+                    <td className="text-nowrap">
+                      {p.codigoBarras ? (
+                        <small>{p.codigoBarras}</small>
+                      ) : (
+                        <small className="text-muted">Sin código</small>
+                      )}
                     </td>
                     <td>
                       {p.categoria ? (
@@ -270,6 +294,24 @@ const CrudProductos = () => {
                       className="form-control"
                       value={form.descripcion}
                       onChange={handleChange}
+                    />
+                  </div>
+
+                  {/* Código de barras (la pistola escribe el código y pulsa Enter) */}
+                  <div className="mb-3">
+                    <label className="form-label">Código de barras</label>
+                    <input
+                      type="text"
+                      name="codigoBarras"
+                      className="form-control"
+                      placeholder="Escanea el código con la pistola"
+                      value={form.codigoBarras}
+                      onChange={handleChange}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter") e.preventDefault(); // evita guardar al escanear
+                      }}
+                      autoFocus={!!form.id}
+                      autoComplete="off"
                     />
                   </div>
 
