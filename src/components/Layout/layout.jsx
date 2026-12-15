@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { NavLink, Outlet } from "react-router-dom";
 import logo from "../../assets/logo-punto-electric.jpg";
-import "./Layout.css";
+import "./layout.css";
 
 const Layout = ({ usuario, onLogout }) => {
   const [menuAbierto, setMenuAbierto] = useState(false);

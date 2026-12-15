@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import api from "../../services/api";
-import "./Dashboard.css";
+import "./dashboard.css";
 
 const STOCK_MINIMO = 10; // Bajo stock: menor o igual a este valor
 const COLORES = ["#4f7cff", "#ff9f43", "#2ecc9a", "#a55eea", "#ff5e8a", "#f7c948", "#4bcffa", "#8395a7"];
