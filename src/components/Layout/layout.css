@@ -139,33 +139,14 @@
 }
 
 /* Botón "Administración" (desplegable) */
-.sidebar-group-btn {
-  width: 100%;
-  background: none;
-  border: none;
-  text-align: left;
-  font-family: inherit;
-  cursor: pointer;
-}
 
 .sidebar-group-btn .chevron {
   margin-left: auto;
-  font-size: 12px;
+  font-size: 16px;
+  font-weight: 600;
   transition: transform 0.2s;
 }
 
 .sidebar-group-btn .chevron.abierto {
-  transform: rotate(180deg);
-}
-
-/* Submenú */
-.sidebar-submenu {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding-left: 14px;
-}
-
-.sidebar-link.sub-link {
-  font-size: 13px;
+  transform: rotate(90deg);
 }

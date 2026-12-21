@@ -71,7 +71,7 @@ const Layout = ({ usuario, onLogout }) => {
           >
             <i className="bi bi-sliders"></i>
             Administración
-            <i className={"bi bi-chevron-down chevron" + (adminAbierto ? " abierto" : "")}></i>
+            <span className={"chevron" + (adminAbierto ? " abierto" : "")}>&gt;</span>
           </button>
 
           {adminAbierto && (
